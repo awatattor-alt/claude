@@ -1,0 +1,24 @@
+const { DebugBearClient } = require('debugbear');
+
+// Replace with your DebugBear API key
+const client = new DebugBearClient({ apiKey: 'YOUR_API_KEY' });
+
+// Replace with your deployed frontend URL
+const testUrl = "https://eventiraq.netlify.app/";
+
+async function runPageSpeedTest() {
+    try {
+        const result = await client.pagespeed.create({
+            url: testUrl,
+            location: "us-east1",  // optional: choose location
+            strategy: "desktop"    // or "mobile"
+        });
+
+        console.log("PageSpeed Test Result:");
+        console.log(JSON.stringify(result, null, 2));
+    } catch (error) {
+        console.error("Error running test:", error);
+    }
+}
+
+runPageSpeedTest();
