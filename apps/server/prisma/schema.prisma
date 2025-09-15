@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String   @id @default(cuid())
+  email              String   @unique
+  passwordHash       String
+  firstName          String
+  lastName           String
+  role               UserRole @default(PATIENT)
+  languagePreference String   @default("en")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  doctor   Doctor?
+  patient  Patient?
+  reviews  Review[]
+  bookings Booking[] @relation("PatientBookings")
+}
+
+enum UserRole {
+  PATIENT
+  DOCTOR
+  ADMIN
+}
+
+model Doctor {
+  id               String   @id @default(cuid())
+  user             User     @relation(fields: [userId], references: [id])
+  userId           String   @unique
+  specialtyId      String
+  locationId       String
+  profileImageUrl  String?
+  languagesSpoken  String[]
+  insuranceAccepted String[]
+  averageRating    Float    @default(0)
+  reviewCount      Int      @default(0)
+
+  specialty Specialty @relation(fields: [specialtyId], references: [id])
+  location  Location  @relation(fields: [locationId], references: [id])
+  profile   DoctorProfile?
+  bookings  Booking[] @relation("DoctorBookings")
+  reviews   Review[]
+}
+
+model DoctorProfile {
+  doctorId     String  @id
+  doctor       Doctor  @relation(fields: [doctorId], references: [id])
+
+  bio_en       String?
+  bio_ar       String?
+  bio_ckb      String?
+
+  credentials_en String?
+  credentials_ar String?
+  credentials_ckb String?
+}
+
+model Specialty {
+  id        String @id @default(cuid())
+  name_en   String
+  name_ar   String
+  name_ckb  String
+  doctors   Doctor[]
+}
+
+model Location {
+  id        String @id @default(cuid())
+  city_en   String
+  city_ar   String
+  city_ckb  String
+  region_en String
+  region_ar String
+  region_ckb String
+  doctors   Doctor[]
+}
+
+model Booking {
+  id          String   @id @default(cuid())
+  doctor      Doctor   @relation("DoctorBookings", fields: [doctorId], references: [id])
+  doctorId    String
+  patient     User     @relation("PatientBookings", fields: [patientId], references: [id])
+  patientId   String
+  startTime   DateTime
+  endTime     DateTime
+  status      BookingStatus @default(PENDING)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  doctor    Doctor   @relation(fields: [doctorId], references: [id])
+  doctorId  String
+  patient   User     @relation(fields: [patientId], references: [id])
+  patientId String
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+}
+
