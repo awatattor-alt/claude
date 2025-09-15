@@ -1,0 +1,41 @@
+
+> server@1.0.0 dev
+> nodemon
+
+[33m[nodemon] 3.1.10[39m
+[33m[nodemon] to restart at any time, enter `rs`[39m
+[33m[nodemon] watching path(s): src/**/*[39m
+[33m[nodemon] watching extensions: ts,js,json[39m
+[32m[nodemon] starting `node --enable-source-maps --loader ts-node/esm src/index.ts`[39m
+(node:6921) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use `register()`:
+--import 'data:text/javascript,import { register } from "node:module"; import { pathToFileURL } from "node:url"; register("ts-node/esm", pathToFileURL("./"));'
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6921) [DEP0180] DeprecationWarning: fs.Stats constructor is deprecated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+Error: Cannot find module '/workspace/apps/server/src/app' imported from /workspace/apps/server/src/index.ts
+    at finalizeResolution (/workspace/apps/server/node_modules/ts-node/dist-raw/node-internal-modules-esm-resolve.js:366:11)
+    at moduleResolve (/workspace/apps/server/node_modules/ts-node/dist-raw/node-internal-modules-esm-resolve.js:801:10)
+    at Object.defaultResolve (/workspace/apps/server/node_modules/ts-node/dist-raw/node-internal-modules-esm-resolve.js:912:11)
+    at /workspace/apps/server/node_modules/ts-node/src/esm.ts:218:35
+    at entrypointFallback (/workspace/apps/server/node_modules/ts-node/src/esm.ts:168:34)
+    at /workspace/apps/server/node_modules/ts-node/src/esm.ts:217:14
+    at addShortCircuitFlag (/workspace/apps/server/node_modules/ts-node/src/esm.ts:409:21)
+    at resolve (/workspace/apps/server/node_modules/ts-node/src/esm.ts:197:12)
+    at nextResolve (node:internal/modules/esm/hooks:748:28)
+    at Hooks.resolve (node:internal/modules/esm/hooks:240:30)
+
+Node.js v22.16.0
+[31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node --enable-source-maps --loader ts-node/esm src/index.ts`[39m
+(node:7168) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use `register()`:
+--import 'data:text/javascript,import { register } from "node:module"; import { pathToFileURL } from "node:url"; register("ts-node/esm", pathToFileURL("./"));'
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7168) [DEP0180] DeprecationWarning: fs.Stats constructor is deprecated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[dotenv@17.2.2] injecting env (2) from .env -- tip: 📡 auto-backup env with Radar: https://dotenvx.com/radar
+API listening on port 4000
