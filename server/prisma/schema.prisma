@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PATIENT
+  ADMIN
+  DOCTOR
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  phone        String?
+  dateOfBirth  DateTime?
+  role         Role     @default(PATIENT)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  appointments Appointment[] @relation("PatientAppointments")
+  reviews      Review[]
+}
+
+model Doctor {
+  id                 String    @id @default(uuid())
+  email              String?   @unique
+  passwordHash       String?
+  firstName          String
+  lastName           String
+  specialty          String
+  licenseNumber      String    @unique
+  yearsExperience    Int
+  bio                String
+  profileImage       String?
+  languages          String[]
+  insuranceAccepted  String[]
+  consultationFee    Decimal   @db.Decimal(10, 2)
+  city               String?
+  state              String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  appointments       Appointment[]
+  reviews            Review[]
+}
+
+model Appointment {
+  id        String            @id @default(uuid())
+  doctorId  String
+  patientId String
+  dateTime  DateTime
+  status    AppointmentStatus @default(PENDING)
+  notes     String?
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  doctor  Doctor @relation(fields: [doctorId], references: [id])
+  patient User   @relation("PatientAppointments", fields: [patientId], references: [id])
+
+  @@index([doctorId, dateTime])
+  @@index([patientId, dateTime])
+}
+
+model Review {
+  id        String   @id @default(uuid())
+  doctorId  String
+  patientId String
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+
+  doctor  Doctor @relation(fields: [doctorId], references: [id])
+  patient User   @relation(fields: [patientId], references: [id])
+
+  @@index([doctorId])
+  @@index([patientId])
+}
+
